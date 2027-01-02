@@ -1,0 +1,29 @@
+[package]
+name = "yue2"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "YuE2 for Korat: the official plugin."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+anyhow = "1"
+korat-planes = { path = "../planes" }
+korat-plugin = { path = "../../sdk" }
+korat-speech = { path = "../speech" }
+korat-tokens = { path = "../tokens" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+korat-plugin = { path = "../../sdk", features = ["line"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[workspace]
